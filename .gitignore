@@ -1,0 +1,21 @@
+# Datasets (download separately, see README)
+data/
+
+# Regenerated outputs
+results/smoke/
+results/llm_alerts_*/
+*.npz
+fig_zd_family.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

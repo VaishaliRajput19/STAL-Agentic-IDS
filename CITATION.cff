@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "STAL: A Hybrid Agentic AI Framework for Zero-Day Threat Detection and Explainable Response"
+authors:
+  - given-names: Vaishali
+    family-names: Rajput
+    affiliation: "BITS Pilani, Dubai Campus"
+  - given-names: Pranav M.
+    family-names: Pawar
+    affiliation: "BITS Pilani, Dubai Campus"
+  - given-names: Mithun
+    family-names: Mukherjee
+    affiliation: "BITS Pilani, Dubai Campus"
+  - given-names: Raja
+    family-names: Muthalagu
+    affiliation: "BITS Pilani, Dubai Campus"
+preferred-citation:
+  type: conference-paper
+  title: "A Hybrid Agentic AI Framework for Zero-Day Threat Detection and Explainable Response"
+  authors:
+    - given-names: Vaishali
+      family-names: Rajput
+      affiliation: "BITS Pilani, Dubai Campus"
+    - given-names: Pranav M.
+      family-names: Pawar
+      affiliation: "BITS Pilani, Dubai Campus"
+    - given-names: Mithun
+      family-names: Mukherjee
+      affiliation: "BITS Pilani, Dubai Campus"
+    - given-names: Raja
+      family-names: Muthalagu
+      affiliation: "BITS Pilani, Dubai Campus"
+  collection-title: "COMSNETS 2027 Workshop on Cybersecurity and Privacy (CSP)"
+  year: 2027

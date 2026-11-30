@@ -1,0 +1,10 @@
+# Versions used for the results in results/ (see results/*/run_info_*.json)
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.8.0
+xgboost==3.4.1
+lightgbm==4.7.0
+matplotlib>=3.7
+pyyaml>=6.0
+scipy>=1.11        # tools/stats.py
+requests>=2.31     # reasoning agent (Ollama client)
