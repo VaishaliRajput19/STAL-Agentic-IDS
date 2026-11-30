@@ -1,0 +1,28 @@
+{
+  "rescored_from": "results_v2/llm_eval/llm_outputs.jsonl",
+  "overall": {
+    "n_alerts": 300,
+    "json_valid": 1.0,
+    "json_valid_n": 300,
+    "action_consistent": 1.0,
+    "action_consistent_n": 300,
+    "attribution_error": 0.3367,
+    "attribution_error_n": 300,
+    "driver_mentioned": 0.9867,
+    "driver_mentioned_n": 300,
+    "normal_with_mitigation": 0.7101,
+    "normal_with_mitigation_n": 69,
+    "mitigation_when_actioned": 1.0,
+    "mitigation_when_actioned_n": 231,
+    "speculative_claim": 0.01,
+    "speculative_claim_n": 300,
+    "hallucinated_entity": 0.0,
+    "hallucinated_entity_n": 300,
+    "numeric_grounding": 1.0,
+    "numeric_grounding_n": 126,
+    "novel_when_anomalous": 1.0,
+    "novel_when_anomalous_n": 26,
+    "novel_when_classified": 0.7313,
+    "novel_when_classified_n": 134
+  }
+}

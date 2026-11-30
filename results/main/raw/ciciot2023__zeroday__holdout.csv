@@ -1,0 +1,6 @@
+dataset,family,n_family_total,n_heldout_test,n_benign_test,n_train,n_val
+ciciot2023,DDoS,20000,20000,1120,27925,6982
+ciciot2023,DoS,20000,20000,1120,27925,6982
+ciciot2023,Mirai,13435,13435,1120,32127,8032
+ciciot2023,Spoofing,2539,2539,1120,39100,9776
+ciciot2023,Recon,1860,1860,1120,39535,9884

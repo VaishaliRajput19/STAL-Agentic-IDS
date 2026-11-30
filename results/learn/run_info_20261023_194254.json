@@ -1,0 +1,218 @@
+{
+  "config": {
+    "output_dir": "results_learn",
+    "proposed": "hybrid_knn",
+    "learn": {
+      "budgets": [
+        0,
+        25,
+        100,
+        400
+      ],
+      "feedback_fraction": 0.5
+    },
+    "random_seed": 42,
+    "n_folds": 5,
+    "val_fraction": 0.2,
+    "zero_day": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "test_fraction": 0.2,
+      "min_family_samples": 500,
+      "max_heldout_samples": 50000
+    },
+    "hybrid_base": "xgboost",
+    "alpha": 0.5,
+    "alpha_grid": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "anomaly_normalization": "benign_cdf",
+    "log_transform": true,
+    "iforest_train_on": "benign",
+    "tier_quantiles": {
+      "monitor": 0.95,
+      "alert": 0.99,
+      "block": 0.999
+    },
+    "classifiers": [
+      "xgboost"
+    ],
+    "allow_fallback_models": false,
+    "models": {
+      "random_forest": {
+        "n_estimators": 100,
+        "n_jobs": -1
+      },
+      "xgboost": {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "n_jobs": -1,
+        "tree_method": "hist"
+      },
+      "lightgbm": {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "n_jobs": -1
+      },
+      "mlp": {
+        "hidden_layer_sizes": [
+          100
+        ],
+        "max_iter": 200,
+        "early_stopping": true
+      },
+      "isolation_forest": {
+        "n_estimators": 100,
+        "max_samples": "auto",
+        "contamination": 0.05,
+        "n_jobs": -1
+      },
+      "knn": {
+        "enabled": true,
+        "k": 5,
+        "n_reference": 20000
+      }
+    },
+    "curve_max_points": 200000,
+    "llm_alerts_per_action": 25,
+    "datasets": {
+      "cicids2017": {
+        "enabled": true,
+        "files": [
+          "data/CICIDS2017/*.csv"
+        ],
+        "label_col": "Label",
+        "family_map": "cicids",
+        "benign_sample_frac": 0.25,
+        "attack_sample_frac": 1.0,
+        "max_benign": 300000,
+        "max_per_family": 50000,
+        "drop_cols": [
+          "destination_port"
+        ]
+      },
+      "cicids2018": {
+        "enabled": false,
+        "files": [
+          "data/CSE-CIC-IDS2018/*.csv",
+          "data/CSE-CIC-IDS2018.csv"
+        ],
+        "label_col": "Label",
+        "family_map": "cicids",
+        "benign_sample_frac": 0.03,
+        "attack_sample_frac": 0.3,
+        "max_benign": 300000,
+        "max_per_family": 50000,
+        "drop_cols": [
+          "dst_port",
+          "timestamp"
+        ]
+      },
+      "ciciot2023": {
+        "enabled": true,
+        "files": [
+          "data/CICIoT2023/*.csv",
+          "data/CICIoT2023.csv"
+        ],
+        "label_col": "label",
+        "family_map": "ciciot",
+        "benign_sample_frac": 1.0,
+        "attack_sample_frac": 1.0,
+        "max_benign": 300000,
+        "max_per_family": 20000,
+        "drop_cols": []
+      },
+      "unsw_nb15": {
+        "enabled": false,
+        "files": [
+          "data/UNSW-NB15/UNSW_NB15_training-set.csv",
+          "data/UNSW-NB15/UNSW_NB15_testing-set.csv"
+        ],
+        "label_col": "label",
+        "family_col": "attack_cat",
+        "family_map": "unsw",
+        "categorical_cols": [
+          "proto",
+          "service",
+          "state"
+        ],
+        "benign_sample_frac": 1.0,
+        "attack_sample_frac": 1.0,
+        "max_benign": 300000,
+        "max_per_family": 50000,
+        "drop_cols": [
+          "id"
+        ]
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.8.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0"
+  },
+  "datasets": {
+    "cicids2017": {
+      "dataset": "cicids2017",
+      "rows_read": 1125919,
+      "duplicates_removed": 94405,
+      "conflicting_label_rows_removed": 146,
+      "rows_final": 373477,
+      "benign": 271059,
+      "attack": 102418,
+      "n_features": 77,
+      "family_counts": {
+        "Benign": 271059,
+        "DDoS": 49998,
+        "DoS": 38859,
+        "BruteForce": 9152,
+        "WebAttack": 2143,
+        "Bot": 1437,
+        "PortScan": 782,
+        "Infiltration": 36,
+        "Heartbleed": 11
+      },
+      "runtime_s": 1957.9
+    },
+    "ciciot2023": {
+      "dataset": "ciciot2023",
+      "rows_read": 238687,
+      "duplicates_removed": 0,
+      "conflicting_label_rows_removed": 0,
+      "rows_final": 63634,
+      "benign": 5600,
+      "attack": 58034,
+      "n_features": 46,
+      "family_counts": {
+        "DDoS": 20000,
+        "DoS": 20000,
+        "Mirai": 13435,
+        "Benign": 5600,
+        "Spoofing": 2539,
+        "Recon": 1860,
+        "Web": 137,
+        "BruteForce": 63
+      },
+      "runtime_s": 67.7
+    }
+  },
+  "started": "2026-10-23 19:09:09",
+  "finished": "2026-10-23 19:42:54"
+}

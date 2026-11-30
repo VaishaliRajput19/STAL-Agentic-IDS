@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Ablation: contribution of each module (same zero-day splits).}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Dataset & Model & Known F1 & ZD Recall & ZD Detection & ZD FPR \\
+\midrule
+CICIDS2017 & XGBoost & \textbf{0.983 $\pm$ 0.005} & 0.431 $\pm$ 0.345 & 0.492 $\pm$ 0.341 & 0.010 $\pm$ 0.001 \\
+ & Isolation Forest & 0.017 $\pm$ 0.010 & 0.012 $\pm$ 0.022 & 0.147 $\pm$ 0.173 & 0.010 $\pm$ 0.000 \\
+ & Hybrid-Avg (XGBoost+IF, Eq. 5) & 0.982 $\pm$ 0.005 & 0.360 $\pm$ 0.314 & 0.452 $\pm$ 0.357 & 0.010 $\pm$ 0.001 \\
+ & Hybrid-Max (XGBoost+IF) & 0.983 $\pm$ 0.005 & 0.372 $\pm$ 0.327 & 0.451 $\pm$ 0.349 & \textbf{0.010 $\pm$ 0.000} \\
+ & kNN distance (k=5) & 0.831 $\pm$ 0.032 & 0.416 $\pm$ 0.330 & 0.637 $\pm$ 0.358 & 0.010 $\pm$ 0.001 \\
+ & Hybrid-kNN (XGBoost+kNN) & 0.983 $\pm$ 0.005 & \textbf{0.437 $\pm$ 0.379} & \textbf{0.723 $\pm$ 0.319} & 0.010 $\pm$ 0.000 \\
+\midrule
+CIC-IoT-2023 & XGBoost & \textbf{0.988 $\pm$ 0.006} & \textbf{0.791 $\pm$ 0.277} & 0.855 $\pm$ 0.198 & 0.009 $\pm$ 0.004 \\
+ & Isolation Forest & 0.952 $\pm$ 0.017 & 0.666 $\pm$ 0.403 & 0.754 $\pm$ 0.306 & 0.009 $\pm$ 0.004 \\
+ & Hybrid-Avg (XGBoost+IF, Eq. 5) & 0.979 $\pm$ 0.011 & 0.777 $\pm$ 0.288 & 0.859 $\pm$ 0.189 & 0.009 $\pm$ 0.003 \\
+ & Hybrid-Max (XGBoost+IF) & 0.986 $\pm$ 0.006 & 0.768 $\pm$ 0.302 & 0.853 $\pm$ 0.193 & \textbf{0.008 $\pm$ 0.003} \\
+ & kNN distance (k=5) & 0.946 $\pm$ 0.024 & 0.675 $\pm$ 0.396 & 0.792 $\pm$ 0.265 & 0.009 $\pm$ 0.004 \\
+ & Hybrid-kNN (XGBoost+kNN) & 0.986 $\pm$ 0.006 & 0.767 $\pm$ 0.306 & \textbf{0.865 $\pm$ 0.178} & 0.009 $\pm$ 0.002 \\
+\bottomrule
+\end{tabular}
+\end{table*}

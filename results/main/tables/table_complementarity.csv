@@ -1,0 +1,17 @@
+dataset,detector,classifier,detector_only,classifier_only,both
+cicids2017,isolation_forest,lightgbm,0.004,0.442,0.008
+cicids2017,isolation_forest,mlp,0.003,0.198,0.008
+cicids2017,isolation_forest,random_forest,0.003,0.472,0.009
+cicids2017,isolation_forest,xgboost,0.003,0.422,0.009
+cicids2017,knn,lightgbm,0.169,0.204,0.246
+cicids2017,knn,mlp,0.244,0.036,0.171
+cicids2017,knn,random_forest,0.14,0.205,0.276
+cicids2017,knn,xgboost,0.184,0.199,0.232
+ciciot2023,isolation_forest,lightgbm,0.01,0.178,0.655
+ciciot2023,isolation_forest,mlp,0.023,0.074,0.642
+ciciot2023,isolation_forest,random_forest,0.028,0.104,0.638
+ciciot2023,isolation_forest,xgboost,0.015,0.14,0.651
+ciciot2023,knn,lightgbm,0.016,0.174,0.659
+ciciot2023,knn,mlp,0.02,0.062,0.654
+ciciot2023,knn,random_forest,0.036,0.103,0.638
+ciciot2023,knn,xgboost,0.022,0.138,0.653
