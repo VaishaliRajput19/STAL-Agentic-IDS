@@ -1,0 +1,76 @@
+# =============================================================================
+# STAL: alert export for the reasoning-agent study, prompt P2 (paper Table V)
+#   python run_all.py --config configs/config_alerts_p2.yaml --stages known zeroday
+# Exports real Hybrid-kNN alerts (25 per action tier) to results/llm_alerts_p2/raw.
+# Not used for any result table.
+# =============================================================================
+output_dir: results/llm_alerts_p2
+proposed: hybrid_knn
+alerts_only: true              # known-attack CV stops after fold 0 (alerts come from fold 0)
+random_seed: 42
+
+# ---- Protocol ----------------------------------------------------------------
+n_folds: 5                    # known-attack evaluation: stratified 5-fold CV
+val_fraction: 0.2             # validation share of each training split; its benign
+                              # flows calibrate the percentiles and all thresholds
+zero_day:
+  seeds: [0]                  # alerts are exported from seed 0 only
+  test_fraction: 0.2          # test share of the non-held-out data
+  min_family_samples: 500     # smaller families are never held out
+  max_heldout_samples: 50000  # cap on held-out flows in the zero-day test set
+
+# ---- Fusion and response policy -----------------------------------------------
+# Proposed model (paper): Hybrid-kNN = max(benign percentile of the XGBoost
+# probability, benign percentile of the kNN distance). Reported as "hybrid_knn".
+# Baseline Hybrid-Avg (paper Eq. 5): alpha*p + (1-alpha)*s with an Isolation
+# Forest score s, reported as "hybrid". Max-fusion with other base classifiers
+# is reported as "kmax_<classifier>".
+hybrid_base: xgboost
+alpha: 0.5                    # fixed in advance; never tuned on zero-day data
+alpha_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]   # sensitivity only
+anomaly_normalization: benign_cdf
+log_transform: true           # sign(x)*log(1+|x|) before standardization
+iforest_train_on: benign
+tier_quantiles:               # thresholds = quantiles of each model's score on
+  monitor: 0.95               # benign validation flows (~5% / 1% / 0.1% benign FPR)
+  alert: 0.99
+  block: 0.999
+
+# ---- Models (paper Section IV-B) ---------------------------------------------
+classifiers: [xgboost]
+allow_fallback_models: false  # true only for the synthetic smoke test
+models:
+  random_forest: {n_estimators: 100, n_jobs: -1}
+  xgboost: {n_estimators: 100, learning_rate: 0.1, max_depth: 6, n_jobs: -1, tree_method: hist}
+  lightgbm: {n_estimators: 100, learning_rate: 0.1, n_jobs: -1}
+  mlp: {hidden_layer_sizes: [100], max_iter: 200, early_stopping: true}
+  isolation_forest: {n_estimators: 100, max_samples: auto, contamination: 0.05, n_jobs: -1}
+  knn: {enabled: true, k: 5, n_reference: 20000}
+
+# ---- Outputs -----------------------------------------------------------------
+curve_max_points: 200000      # subsample for ROC/PR plots only
+llm_alerts_per_action: 25     # flows exported per action tier for the LLM study
+
+# ---- Datasets (see README for downloads) --------------------------------------
+datasets:
+  cicids2017:
+    enabled: true
+    files: ["data/CICIDS2017/*.csv"]          # MachineLearningCVE CSVs
+    label_col: Label
+    family_map: cicids
+    benign_sample_frac: 0.25
+    attack_sample_frac: 1.0
+    max_benign: 300000
+    max_per_family: 50000
+    drop_cols: [destination_port]             # known shortcut feature
+
+  ciciot2023:
+    enabled: true
+    files: ["data/CICIoT2023/*.csv", "data/CICIoT2023.csv"]
+    label_col: label
+    family_map: ciciot
+    benign_sample_frac: 1.0
+    attack_sample_frac: 1.0
+    max_benign: 300000
+    max_per_family: 20000
+    drop_cols: []
